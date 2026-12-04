@@ -13,6 +13,7 @@ type Config* = object
   drag_friction*: float
   scale_friction*: float
   crop*: Crop
+  inverse_focus_scroll*: bool
 
 const defaultConfig* = Config(
   min_scale: 0.01,
@@ -20,6 +21,7 @@ const defaultConfig* = Config(
   drag_friction: 6.0,
   scale_friction: 4.0,
   crop: Crop(x: 0, y: 0, w: 0, h: 0),
+  inverse_focus_scroll: false,
 )
 
 proc parseCrop*(value: string): Crop =
@@ -53,6 +55,8 @@ proc loadConfig*(filePath: string): Config =
       result.scale_friction = parseFloat(value)
     of "crop":
       result.crop = parseCrop(value)
+    of "inverse_focus_scroll":
+      result.inverse_focus_scroll = parseBool(value)
     else:
       quit "Unknown config key `$#`" % [key]
 
@@ -64,3 +68,4 @@ proc generateDefaultConfig*(filePath: string) =
   f.write("drag_friction = ", defaultConfig.drag_friction, "\n")
   f.write("scale_friction = ", defaultConfig.scale_friction, "\n")
   f.write("crop = ", defaultConfig.crop.w, "x", defaultConfig.crop.h, "+", defaultConfig.crop.x, "+", defaultConfig.crop.y, "\n")
+  f.write("inverse_focus_scroll = ", defaultConfig.inverse_focus_scroll, "\n")
